@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Книжный Мир | Учебный Проект</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 70px;
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .book-card-img {
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .internal-nav {
+            background-color: #e9ecef;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .navbar-nav .nav-link.active {
+            font-weight: bold;
+            color: #ffc107 !important;
+            border-bottom: 2px solid #ffc107;
+        }
+        .form-check-input-red:checked {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#D:\Майнор\Основы web технологии\for_VSC\index.html" data-target="home">
+                <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Logo" width="30" height="30" class="d-inline-block align-text-top me-2">
+                Книжный Мир
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" data-target="home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#catalog" data-target="catalog">Каталог</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews" data-target="reviews">Обзоры</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#feedback" data-target="feedback">Обратная связь</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+
+        <section id="home" class="page-section active">
+            <div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+                <h1 class="display-5 fw-bold">Добро пожаловать в Книжный Мир!</h1>
+                <p class="col-md-8 fs-4 mx-auto">Ваш главный источник информации о литературе.</p>
+            </div>
+
+            <div class="internal-nav text-center">
+                <span class="fw-bold me-3">Навигация по странице:</span>
+                <a href="#about-project" class="btn btn-outline-secondary btn-sm me-2">О проекте</a>
+                <a href="#our-readers" class="btn btn-outline-secondary btn-sm me-2">Читатели</a>
+                <a href="#" onclick="window.scrollTo(0,0); return false;" class="btn btn-outline-dark btn-sm">К началу</a>
+            </div>
+
+            <div class="row g-5">
+                <div class="col-md-6" id="about-project">
+                    <h2><i class="bi bi-info-circle"></i> О проекте</h2>
+                    <p>Этот сайт разработан в рамках учебного задания. Он демонстрирует:</p>
+                    <ol class="list-decimal">
+                        <li>Подборки лучших книг по жанрам.</li>
+                        <li>Обзоры на определенные книги.</li>
+                        <li>Рейтинги книг.</li>
+                        <li>Отзывы читателей.</li>
+                        <li>Лучшие интернет-магазины, где можно приобрести книги по выгодным ценам.</li>
+                    </ol>
+                </div>
+
+                <div class="col-md-6" id="our-readers">
+                    <h2><i class="bi bi-people"></i> Наши читатели</h2>
+                    <figure class="figure">
+                        <img src="https://i.pinimg.com/1200x/69/be/d9/69bed93530a467930b62934b57ac2b12.jpg" width = "200" class="figure-img img-fluid rounded" alt="Эстетичное чтение">
+                        <figcaption class="figure-caption text-end">Чтение помогает развивать воображение.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="page-section">
+            <h2 class="text-center mb-4">Каталог бестселлеров</h2>
+            <p class="text-center text-muted mb-5">Здесь вы сможете быстро найти нужную книгу в магазине</p>
+            
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-4" id="books-container">
+                </div>
+        </section>
+
+        <section id="reviews" class="page-section">
+            <h2 class="mb-4">Рейтинги и Обзоры</h2>
+            <div class="internal-nav">
+                <a href="#table-rating" class="btn btn-sm btn-danger">К таблице</a>
+            </div>
+
+            <div class="card shadow-sm" id="table-rating">
+                <div class="card-header bg-secondary text-white">
+                    Топ книг месяца
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th scope="col">Обложка</th>
+                                    <th scope="col">Название</th>
+                                    <th scope="col">Автор</th>
+                                    <th scope="col">Рейтинг</th>
+                                    <th scope="col">Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><img src="https://i.pinimg.com/736x/49/15/69/49156974271d360cf30491ccb86f624c.jpg" width="50" alt="Дюна"></td>
+                                    <td>Дюна</td>
+                                    <td>Фрэнк Герберт</td>
+                                    <td><span class="badge bg-success">4.8</span></td>
+                                    <td><a href="https://dtf.ru/read/1678492-obzor-knigi-geksalogiya-dyuny" class="btn btn-sm btn-outline-danger">Читать обзор</a></td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://i.pinimg.com/736x/ea/36/a6/ea36a6ea74d02068e69ab24ad677faee.jpg" width="50" alt="1984"></td>
+                                    <td>1984</td>
+                                    <td>Джордж Оруэлл</td>
+                                    <td><span class="badge bg-success">4.9</span></td>
+                                    <td><a href="https://dtf.ru/read/2064542-obzor-knigi-dzhordzh-oruell-1984-skotnyi-dvor-romany-povest" class="btn btn-sm btn-outline-danger">Читать обзор</a></td>
+                                </tr>
+                                <tr>
+                                    <td><img src="https://i.pinimg.com/736x/f7/ab/e5/f7abe5f018a36b0b7883932144868120.jpg" width="50" alt="Гарри Поттер и Тайная комната"></td>
+                                    <td>Гарри Поттер и Тайная комната</td>
+                                    <td>Дж. К. Роулинг</td>
+                                    <td><span class="badge bg-success">5.0</span></td>
+                                    <td><a href="https://irecommend.ru/content/znamenityi-garri-potter-snova-nashel-priklyucheniya-na-svoyu-pyatuyu-tochku-kto-zhe-nasledni" class="btn btn-sm btn-outline-danger">Читать обзор</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback" class="page-section">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-danger text-white">
+                            <h3 class="card-title h5 mb-0">Оставить отзыв</h3>
+                        </div>
+                        <div class="card-body">
+                            <form action="https://httpbin.org/get" method="GET" target="_blank">
+                                
+                                <div class="mb-3">
+                                    <label for="userName" class="form-label">Ваше имя</label>
+                                    <input type="text" class="form-control" id="userName" name="user_name" placeholder="Иван Иванов" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="userAge" class="form-label">Возраст</label>
+                                    <input type="number" class="form-control" id="userAge" name="user_age" max="100" value="18" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label d-block">Понравился ли вам сайт?</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input form-check-input-red" type="radio" name="site_rating" id="ratingYes" value="yes" checked>
+                                        <label class="form-check-label" for="ratingYes">Да</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input form-check-input-red" type="radio" name="site_rating" id="ratingNo" value="no">
+                                        <label class="form-check-label" for="ratingNo">Нет</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="category" class="form-label">Любимый жанр</label>
+                                    <select class="form-select" name="favorite_genre" id="category">
+                                        <option value="fantasy" selected>Фэнтези</option>
+                                        <option value="scifi">Фантастика</option>
+                                        <option value="classic">Классика</option>
+                                    </select>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-warning">Отправить</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 Книжный Мир. Студенческий проект.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const navLinks = document.querySelectorAll('.nav-link, .navbar-brand');
+            const sections = document.querySelectorAll('.page-section');
+            const navbarCollapse = document.getElementById('navbarNav');
+
+            function navigateTo(targetId) {
+                sections.forEach(section => section.classList.remove('active'));
+                
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) targetSection.classList.add('active');
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if(link.dataset.target === targetId) link.classList.add('active');
+                });
+
+                if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+                    new bootstrap.Collapse(navbarCollapse).hide();
+                }
+                window.scrollTo(0, 0);
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.dataset.target) {
+                        e.preventDefault();
+                        navigateTo(link.dataset.target);
+                    }
+                });
+            });
+
+            const booksContainer = document.getElementById('books-container');
+            
+            const bookData = [
+                { 
+                    title: "Властелин колец: Хранители кольца", 
+                    price: 1399, 
+                    img: "https://i.pinimg.com/736x/34/4e/f9/344ef9fd6f8aa66e0263a2ba7adad428.jpg",
+                    link: "https://www.chitai-gorod.ru/product/vlastelin-kolec-hraniteli-kolca-2631330" 
+                },
+                { 
+                    title: "Властелин колец: Две твердыни", 
+                    price: 1349, 
+                    img: "https://i.pinimg.com/1200x/3a/31/96/3a31966a3a466514a35cd7e8fefef4a0.jpg",
+                    link: "https://www.chitai-gorod.ru/product/vlastelin-kolec-dve-tverdyni-2663825"
+                },
+                { 
+                    title: "Властелин колец: Возвращение короля", 
+                    price: 1349, 
+                    img: "https://i.pinimg.com/736x/8f/5b/de/8f5bde2b34d4ef932582400813ec4e84.jpg",
+                    link: "https://www.chitai-gorod.ru/product/vlastelin-kolec-vozvrashchenie-korolya-2720438"
+                },
+                { 
+                    title: "Гарри Поттер и Тайная комната", 
+                    price: 1149, 
+                    img: "https://i.pinimg.com/736x/f7/ab/e5/f7abe5f018a36b0b7883932144868120.jpg",
+                    link: "https://www.chitai-gorod.ru/product/garri-potter-i-taynaya-komnata-2415361"
+                },
+                { 
+                    title: "Гарри Поттер и Принц-полукровка", 
+                    price: 1349, 
+                    img: "https://i.pinimg.com/1200x/44/d4/8e/44d48ed59add66313b02892ff87ed7dc.jpg",
+                    link: "https://www.chitai-gorod.ru/product/garri-potter-i-princ-polukrovka-2459359"
+                },
+                { 
+                    title: "Гарри Поттер и узник Азкабана", 
+                    price: 1149, 
+                    img: "https://i.pinimg.com/736x/af/4e/22/af4e22e634cbd8f1a75a7cb29cf60807.jpg",
+                    link: "https://www.chitai-gorod.ru/product/garri-potter-i-uznik-azkabana-2425429"
+                },
+                { 
+                    title: "Гарри Поттер и Кубок Огня", 
+                    price: 1349, 
+                    img: "https://i.pinimg.com/736x/b9/76/f8/b976f8f7b2fdfb5f44ac052e28b3a651.jpg",
+                    link: "https://www.chitai-gorod.ru/product/garri-potter-i-kubok-ognya-2441276"
+                },
+                { 
+                    title: "Гарри Поттер и Философский камень", 
+                    price: 1149, 
+                    img: "https://i.pinimg.com/736x/5a/95/48/5a95481b1174cd90f22f7c01f8232bcc.jpg",
+                    link: "https://www.chitai-gorod.ru/product/garri-potter-i-filosofskiy-kamen-2405917"
+                },
+                { 
+                    title: "Мастер и Маргарита", 
+                    price: 649, 
+                    img: "https://i.pinimg.com/1200x/8a/41/16/8a4116922e81dd1467a6f538e6c1e05a.jpg",
+                    link: "https://www.chitai-gorod.ru/product/master-i-margarita-2701868"
+                }
+            ];
+
+            let htmlContent = '';
+            
+            bookData.forEach(book => {
+                htmlContent += `
+                    <div class="col">
+                        <div class="card h-100 shadow-sm hover-effect">
+                            <img src="${book.img}" class="card-img-top book-card-img" alt="${book.title}">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">${book.title}</h5>
+                                <p class="card-text text-muted">Жанр: Фэнтези</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold fs-5">${book.price} ₽</span>
+                                    
+                                    <a href="${book.link}" target="_blank" class="btn btn-outline-danger btn-sm">
+                                        Купить
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (booksContainer) booksContainer.innerHTML = htmlContent;
+        });
+    </script>
